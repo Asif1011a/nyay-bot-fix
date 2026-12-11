@@ -1,0 +1,200 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Colour tokens. Components use these names only, never raw colours.
+   Ink blue carries the brand and every action. Marigold is the highlighter:
+   it marks the exact words that matter, and almost nothing else. */
+:root {
+  --paper: #ffffff;
+  --surface: #ffffff;
+  --sunk: #eff3fd;
+  --line: #d8dfef;
+  --control: #74809e;
+  --ink: #0a1230;
+  --soft: #475273;
+  --action: #1440d6;
+  --action-hover: #0d2fa6;
+  --on-action: #ffffff;
+  --field: #1440d6;
+  --field-line: #5877ea;
+  --on-field: #ffffff;
+  --on-field-soft: #dbe3ff;
+  --accent: #1440d6;
+  --mark: #ffc933;
+  --on-mark: #1c1400;
+  --night: #0a1230;
+  --night-line: #2b3763;
+  --danger: #c01f1f;
+  --danger-tint: #fdeeed;
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #080d1f;
+  --surface: #10172f;
+  --sunk: #131c3a;
+  --line: #263156;
+  --control: #7583ac;
+  --ink: #eef1fc;
+  --soft: #aab5d6;
+  --action: #a9bcff;
+  --action-hover: #c9d5ff;
+  --on-action: #091238;
+  --field: #11309c;
+  --field-line: #4862c8;
+  --on-field: #ffffff;
+  --on-field-soft: #cfd9ff;
+  --accent: #a9bcff;
+  --mark: #f3bb1f;
+  --on-mark: #1c1400;
+  --night: #10172f;
+  --night-line: #2b3763;
+  --danger: #ff9f97;
+  --danger-tint: #35161c;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunk: var(--sunk);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+  --color-field: var(--field);
+  --color-field-line: var(--field-line);
+  --color-on-field: var(--on-field);
+  --color-on-field-soft: var(--on-field-soft);
+  --color-accent: var(--accent);
+  --color-mark: var(--mark);
+  --color-on-mark: var(--on-mark);
+  --color-night: var(--night);
+  --color-night-line: var(--night-line);
+  --color-danger: var(--danger);
+  --color-danger-tint: var(--danger-tint);
+
+  /* Anek is one family drawn for all three scripts, so a page keeps its character in every language. */
+  --font-sans: 'Anek Latin Variable', 'Anek Devanagari Variable', 'Anek Tamil Variable', system-ui, sans-serif;
+  /* Serif is kept for the words of the law and for finished documents. */
+  --font-serif: 'Newsreader Variable', 'Anek Devanagari Variable', 'Anek Tamil Variable', Georgia, serif;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    -webkit-text-size-adjust: 100%;
+  }
+  /* Tamil words are long and the letters are wide, so small phones get a slightly smaller base. */
+  @media (max-width: 30rem) {
+    html:lang(ta) {
+      font-size: 93.75%;
+    }
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.55;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Without this, one long word can push a grid wider than a phone. */
+  .grid > * {
+    min-width: 0;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p, li {
+    text-wrap: pretty;
+  }
+  button, summary, label, select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .on-field :focus-visible {
+    outline-color: var(--mark);
+  }
+  ::selection {
+    background: var(--mark);
+    color: var(--on-mark);
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@utility display {
+  font-weight: 680;
+  letter-spacing: -0.024em;
+  line-height: 1;
+  /* Hindi and Tamil letters carry marks above and below, so they need air, and tight tracking breaks them. */
+  &:is(:lang(hi), :lang(ta)) {
+    letter-spacing: 0;
+    line-height: 1.22;
+    font-weight: 650;
+  }
+}
+
+@utility title {
+  font-weight: 620;
+  letter-spacing: -0.016em;
+  line-height: 1.18;
+  &:is(:lang(hi), :lang(ta)) {
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
+}
+
+/* A word struck with the highlighter. */
+@utility marker {
+  background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 0 / 100% 100%;
+  color: var(--on-mark);
+  border-radius: 0.08em;
+  padding: 0.02em 0.1em 0;
+  margin-inline: -0.04em;
+  box-decoration-break: clone;
+  animation: strike 0.7s 0.25s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+}
+
+@keyframes strike {
+  from { background-size: 0% 100%; color: currentColor; }
+}
+
+@utility rise {
+  animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+dialog::backdrop {
+  background: rgb(5 10 30 / 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

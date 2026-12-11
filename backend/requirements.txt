@@ -1,7 +1,7 @@
-fastapi
-uvicorn[standard]
-gunicorn
-pydantic
-openai
-reportlab
-python-dotenv
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+openai>=2,<4
+python-dotenv>=1,<2
+fpdf2>=2.8,<3
+uharfbuzz>=0.50,<1
+python-docx>=1.1,<2

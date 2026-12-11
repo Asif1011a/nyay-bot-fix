@@ -1,20 +1,11 @@
 {
-  "name": "NyayBot — AI Legal Assistant for India",
-  "short_name": "NyayBot",
-  "description": "AI-powered legal assistant for Indian citizens. Know your rights in Hindi, English, or Tamil.",
+  "name": "Clearstand",
+  "short_name": "Clearstand",
+  "description": "Understand your legal position in India in plain language, with the law behind every answer.",
   "start_url": "/",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#1a237e",
-  "theme_color": "#1a237e",
+  "background_color": "#ffffff",
+  "theme_color": "#1440d6",
   "lang": "en-IN",
-  "categories": ["legal", "utilities", "productivity"],
-  "shortcuts": [
-    {
-      "name": "Ask NyayBot",
-      "short_name": "Ask",
-      "description": "Ask a legal question",
-      "url": "/"
-    }
-  ]
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
 }

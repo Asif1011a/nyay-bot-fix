@@ -1,65 +1,12 @@
-// NyayBot Service Worker — PWA offline support
-const CACHE_NAME = 'nyaybot-v1';
-
-// App shell assets to cache on install
-const PRECACHE_URLS = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-];
-
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS))
-  );
-  self.skipWaiting();
-});
-
+// The old NyayBot service worker served a cached page forever, so returning
+// visitors never saw updates. This replacement clears its caches and removes itself.
+self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) =>
-      Promise.all(
-        cacheNames
-          .filter((name) => name !== CACHE_NAME)
-          .map((name) => caches.delete(name))
-      )
-    )
-  );
-  self.clients.claim();
-});
-
-self.addEventListener('fetch', (event) => {
-  const url = new URL(event.request.url);
-
-  // Only handle http/https requests — skip chrome-extension:// and other schemes
-  if (!url.protocol.startsWith('http')) {
-    return;
-  }
-
-  // Pass API requests directly to the network — never serve stale legal data
-  if (url.pathname.startsWith('/api/')) {
-    return;
-  }
-
-  // For navigation requests, serve index.html from cache (SPA fallback)
-  if (event.request.mode === 'navigate') {
-    event.respondWith(
-      caches.match('/index.html').then((cached) => cached || fetch(event.request))
-    );
-    return;
-  }
-
-  // Cache-first strategy for app shell assets
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((response) => {
-        if (response && response.status === 200 && response.type === 'basic') {
-          const cloned = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, cloned));
-        }
-        return response;
-      });
-    })
+    (async () => {
+      for (const key of await caches.keys()) await caches.delete(key);
+      await self.registration.unregister();
+      for (const client of await self.clients.matchAll({ type: 'window' })) client.navigate(client.url);
+    })(),
   );
 });
